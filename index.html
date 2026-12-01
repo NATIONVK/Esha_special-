@@ -23,8 +23,8 @@
     .screen{width:min(900px,100%);min-height:min(78svh,760px);border:1px solid #9dff0050;border-radius:25px;background:linear-gradient(145deg,#0c1d12f2,#040c08f5);box-shadow:0 0 60px #56ff0014,inset 0 0 35px #9dff0009;padding:clamp(22px,6vw,56px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
     .screen:before{content:"";position:absolute;inset:8px;border:1px solid #9dff0025;border-radius:18px;pointer-events:none}
     h1{font:800 clamp(25px,6vw,45px)/1.35 Orbitron,"Hind Siliguri",sans-serif;color:var(--green);text-shadow:0 0 20px #9dff0060;margin:0 0 18px}
-    .message{font-size:clamp(24px,5vw,39px);line-height:1.85;font-weight:600;max-width:740px;min-height:220px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
-    .message .word{display:inline-block;opacity:0;transform:translateY(9px);animation:wordIn .45s ease forwards}
+    .message{font-size:clamp(24px,5vw,39px);line-height:1.85;font-weight:600;max-width:740px;min-height:220px;display:block;text-align:center;padding:12px 0}
+    .message .word{display:inline-block;margin-right:.22em;opacity:0;transform:translateY(9px);animation:wordIn .4s ease both}
     @keyframes wordIn{to{opacity:1;transform:translateY(0)}}
     .sub{color:var(--muted);font-size:14px;line-height:1.7;margin-top:15px}
     .controls{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:25px;position:relative;z-index:2}
@@ -112,18 +112,14 @@ Stay Crazy, Stay Blessed, and Keep Shining!`;
 
     function revealPageText(text, target) {
       target.replaceChildren();
-      const pieces = text.split(/(\s+)/);
-      let delay = 0;
-      for (const piece of pieces) {
-        if (!piece) continue;
-        if (/^\s+$/.test(piece)) { target.append(document.createTextNode(piece)); continue; }
+      const words = text.trim().split(/\\s+/);
+      words.forEach((word, index) => {
         const span = document.createElement("span");
         span.className = "word";
-        span.textContent = piece;
-        span.style.animationDelay = delay + "ms";
+        span.textContent = word;
+        span.style.animationDelay = (reducedMotion ? 0 : index * 480) + "ms";
         target.append(span);
-        delay += reducedMotion ? 0 : 260;
-      }
+      });
     }
     function renderPage() {
       $("bar").style.width = ((pageIndex + 1) / 12 * 100) + "%";
