@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050907">
+  <meta name="description" content="A little birthday surprise for a one-of-a-kind friend.">
+  <title>Happy Birthday,  Esha 💚</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--green:#a6ff00;--mint:#00ffc3;--bg:#050907;--muted:#b2c4b4}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:#efffee;font-family:"Hind Siliguri",sans-serif}
+    body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 18%,#102819 0%,#050907 58%,#020403 100%)}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#9dff000b 1px,transparent 1px),linear-gradient(90deg,#9dff000b 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(#000,transparent 90%)}
+    #particles{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+    .spark{position:absolute;bottom:-8px;width:3px;height:3px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:floatUp linear infinite;opacity:.55}
+    @keyframes floatUp{to{transform:translateY(-110svh) scale(1.5);opacity:0}}
+      main{position:relative;z-index:1;min-height:calc(100svh - 58px);display:grid;place-items:center;padding:24px 14px 40px}
+    .screen{width:min(900px,100%);min-height:min(78svh,760px);border:1px solid #9dff0050;border-radius:25px;background:linear-gradient(145deg,#0c1d12f2,#040c08f5);box-shadow:0 0 60px #56ff0014,inset 0 0 35px #9dff0009;padding:clamp(22px,6vw,56px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+    .screen:before{content:"";position:absolute;inset:8px;border:1px solid #9dff0025;border-radius:18px;pointer-events:none}
+    h1{font:800 clamp(25px,6vw,45px)/1.35 Orbitron,"Hind Siliguri",sans-serif;color:var(--green);text-shadow:0 0 20px #9dff0060;margin:0 0 18px}
+    .message{font-size:clamp(24px,5vw,39px);line-height:1.85;font-weight:600;max-width:740px;min-height:220px;display:block;text-align:center;padding:12px 0}
+    .message .word{display:inline-block;margin-right:.22em;opacity:0;transform:translateY(9px);animation:wordIn .4s ease both}
+    @keyframes wordIn{to{opacity:1;transform:translateY(0)}}
+    .sub{color:var(--muted);font-size:14px;line-height:1.7;margin-top:15px}
+    .controls{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:25px;position:relative;z-index:2}
+    button{min-height:46px;border:1px solid #9dff0080;background:#9dff0018;color:var(--green);padding:10px 20px;border-radius:999px;font:600 14px "Hind Siliguri",sans-serif;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+    button:hover:not(:disabled){background:#9dff0035;box-shadow:0 0 20px #9dff0030;transform:translateY(-2px)}
+    button:focus-visible,.gift:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+    button.primary{background:var(--green);color:#071006;border-color:var(--green);font-weight:700}
+    button:disabled{opacity:.42;cursor:not-allowed}
+    .progress{width:min(260px,80%);height:4px;background:#ffffff20;border-radius:9px;margin-top:26px;overflow:hidden}
+    .bar{height:100%;width:12.5%;background:linear-gradient(90deg,var(--green),var(--mint));transition:width .35s}
+    .gift-wrap{display:none;flex-direction:column;align-items:center;gap:16px;width:100%;margin-top:12px}
+    .gift{width:154px;height:142px;position:relative;cursor:pointer;filter:drop-shadow(0 0 18px #9dff0050);transition:transform .3s}
+    .gift:hover{transform:scale(1.05)}
+    .gift-box{position:absolute;bottom:0;left:12px;width:130px;height:88px;border-radius:7px;background:linear-gradient(120deg,#62b900,#a6ff00);border:2px solid #d2ff82}
+    .gift-box:before{content:"";position:absolute;left:54px;top:0;width:18px;height:100%;background:#071a0c}
+    .gift-lid{position:absolute;top:34px;left:5px;width:144px;height:24px;border-radius:6px;background:#baff47;border:2px solid #e1ff9c;z-index:2;transform-origin:12px 22px;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+    .gift-lid:before{content:"";position:absolute;left:61px;top:0;width:18px;height:100%;background:#071a0c}
+    .bow{position:absolute;top:7px;left:57px;width:40px;height:28px;border:8px solid #c9ff70;border-radius:50% 50% 10% 50%;transform:rotate(-25deg);z-index:3}
+    .bow:after{content:"";position:absolute;width:40px;height:28px;border:8px solid #c9ff70;border-radius:50% 50% 50% 10%;left:10px;top:-7px;transform:rotate(55deg)}
+    .gift.open .gift-lid{transform:translate(-27px,-67px) rotate(-29deg)}
+    .gift-hint,.small-note{font-size:13px;color:#a7bda9}
+    .letter{display:none;text-align:left;width:min(700px,100%);max-height:56svh;overflow:auto;padding:22px;border:1px solid #a6ff00a6;border-radius:15px;background:linear-gradient(145deg,#0c1d12f2,#040c08f5);color:var(--green);box-shadow:0 0 35px #9dff0040,inset 0 0 24px #9dff0010;line-height:1.9;font-size:16px;overflow-wrap:anywhere;overscroll-behavior:contain;text-shadow:0 0 8px #9dff0038}
+    .letter.show{display:block;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes rise{from{opacity:0;transform:translateY(55px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .letter .paragraph{display:block;margin:0 0 12px}
+    .letter .word{opacity:0;transition:opacity .12s}
+    .letter .word.visible{opacity:1}
+    @media(max-width:520px){.screen{min-height:470px;padding:27px 19px}.message{min-height:145px}.letter{font-size:15px;padding:17px;max-height:46svh}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div id="particles" aria-hidden="true"></div>
+  <main>
+    <section class="screen" id="birthdayScreen" aria-label="Birthday surprise">
+      <h1 id="heading">HEY, Esha 🤌</h1>
+      <div class="message" id="message" aria-live="polite"></div>
+      <div class="sub" id="sub">একটা ছোট্ট birthday surprise loading...</div>
+      <div class="gift-wrap" id="giftWrap">
+        <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open birthday gift">
+          <div class="bow"></div><div class="gift-lid"></div><div class="gift-box"></div>
+        </div>
+        <div class="gift-hint" id="giftHint">ট্যাপ কর[gift Box এ], ভিতরে তোর জন্য কিছু আছে 🎁</div>
+      </div>
+      <div class="progress" aria-label="Page progress"><div class="bar" id="bar"></div></div>
+      <div class="controls" id="pageControls"><button id="back" disabled>← Back</button><button class="primary" id="next">Next →</button></div>
+    </section>
+    <section class="screen" id="letterScreen" aria-label="Birthday letter screen" hidden>
+      <h1>একটু সময় নিয়ে পড়িস 💚</h1>
+      <div class="letter" id="letter" aria-label="Birthday letter"></div>
+      <div class="controls" id="letterControls">
+        <button id="pause" disabled>Pause</button><button id="skip">Show full letter</button><button id="replay">Replay</button><button id="return">Back to gift</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const pages = [
+      {title:"এই যে Esha  💚",text:"তোর জন্য আজকের এই ছোট্ট  একটা উপহার 🤌🔨🔨",sub:"শুরু থেকেই একটু অন্যরকম কিছু হোক, তাই না?"},
+      {title:"একটা অদ্ভুত হিসাব…",text:"তুইও হাফ মেন্টাল, আমিও হাফ মেন্টাল! 🤝",sub:"দুইটা অর্ধেক একসাথে হলে কী হয়?"},
+      {title:"উত্তরটা খুব সহজ!",text:"দুইজন মিলে কী জানিস তো?",sub:"একটু ভাব… বেশি ভাবিস না, মাথা গরম হয়ে যাবে!"},
+      {title:"FINAL RESULT 😹",text:"FULL-MENTAL!",sub:"আমাদের বন্ধুত্বের সবচেয়ে accurate definition!"},
+      {title:"একটু দাঁড়া! 😑",text:"Mental না রে পাগল! দুজনের ৫০% করে ১০০% নরমাল! 🔨",sub:"এই হিসাবের বিরুদ্ধে কোনো আপিল চলবে না।"},
+      {title:"HAPPY BIRTHDAY! 🎂",text:"শুভ জন্মদিন, Eshaaaaaaa! 💚",sub:"আজকের দিনটা তোর মতোই সুন্দর, আনন্দে ভরা আর একদম special হোক।"},
+      {title:"NO LOGIC FOUND 😂",text:"আমাদের বন্ধুত্বের কোনো Logic নাই, শুধু Unlimited Paglami!",sub:"কোনো নিয়ম নেই, কোনো ব্যাখ্যা নেই, শুধু একগাদা হাসি আর পাগলামি।"},
+      {title:"STATISTICS SPECIAL 📊",text:"Statistics Department-এর সবচেয়ে Unpredictable Combination!",sub:"Probability দিয়েও আমাদের পরের কাণ্ড predict করা সম্ভব না।"},
+      {title:"FRIENDSHIP WARNING 😭",text:"তোর সাথে কথা বললে মাঝে মাঝে মনে হয়, মানুষের Brain-এরও Maintenance প্রয়োজন!",sub:"তবুও এই chaos-টাই তো আমাদের বন্ধুত্বের মজা।"},
+      {title:"LIMITED EDITION 😌",text:"তুই একটা Limited Edition, যার কোনো Duplicate Market-এ পাওয়া যায় না!",sub:"নিজের মতোই থাকিস,কারণ তোর মতো আরেকটা মানুষ নেই।"},
+      {title:"কিছু কথা বাকি আছে…",text:"হাসি-ঠাট্টার বাইরে তোর জন্য কিছু সত্যিকারের শুভকামনা জমা আছে।",sub:"Last এ তোর জন্য ছোট্ট একটা উপহার রাখা হয়েছে।"},
+      {title:"তোর জন্য একটা উপহার 🎁",text:"এই ছোট্ট বাক্সটার ভেতরে তোর জন্য কিছু কথা আছে।",sub:"বাক্সটা খুলে দেখ…"}
+    ];
+    const fullLetter = `প্রিয় বান্ধবী, 💚
+
+আজকের দিনটা তোর জন্য একটু বিশেষ। তাই ভাবলাম, শুধু Happy Birthday বলেই দায়িত্ব শেষ না করে দু-চার লাইন লিখেই ফেলি!
+
+প্রথমেই বলে রাখি, বয়স বাড়ছে কিন্তু দায়িত্বশীলতা কতটুকু বাড়ছে, সেটা নিয়ে আমার যথেষ্ট সন্দেহ আছে! 😹 তবে চিন্তা করিস না, এই বিষয়ে কোনো তদন্ত কমিটি গঠন করা হচ্ছে না।
+
+মজা বাদ দিয়ে বলি, তোর জীবনের নতুন বছরটা যেন অনেক সুন্দর হয়। পড়াশোনা, ক্যারিয়ার আর ব্যক্তিগত জীবনের প্রতিটি ক্ষেত্রে নিজের যোগ্যতার প্রমাণ দিস। নতুন কিছু শিখিস, নিজের স্বপ্নের পেছনে সময় দিস এবং প্রতিটি দিনকে আগের দিনের চেয়ে একটু ভালো করার চেষ্টা করিস।
+
+"Never allow anyone to define your worth. Stay disciplined, think independently, make bold decisions, and never settle for a life smaller than your potential. Your future is built by the choices you make today."
+
+জীবনে সবসময় সবকিছু পরিকল্পনামতো হবে না। কখনো ব্যর্থতা আসবে, কখনো প্রত্যাশা পূরণ হবে না। কিন্তু কোনো পরিস্থিতিতেই নিজের আত্মবিশ্বাস হারাবি না। নিজের সম্মান বজায় রাখবি এবং নিজের লক্ষ্যের প্রতি সৎ থাকবি।
+
+আর হ্যাঁ, জন্মদিনে ট্রিট দেওয়ার কথা কিন্তু ভুলে যাস না। শুভেচ্ছা দিয়ে সব দায়িত্ব শেষ করা যায় না! খাবারের ব্যাপারে আমি কিন্তু যথেষ্ট সিরিয়াস! 😂
+
+তোর প্রতিটি দিন আনন্দে কাটুক, স্বপ্নগুলো পূরণ হোক, আর জীবনের প্রতিটি অর্জন তোকে আরও আত্মবিশ্বাসী করে তুলুক।
+
+Happy Birthday! 🎂💚
+
+Stay blessed, keep growing, and make your own story worth remembering.
+
+Best wishes  by 
+Joy ~68!`;
+
+    const $ = id => document.getElementById(id);
+    let pageIndex = 0;
+    let letterTimer = null;
+    let letterPaused = false;
+    let letterFinished = false;
+    let letterWords = [];
+    let wordIndex = 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function revealPageText(text, target) {
+      target.replaceChildren();
+      const words = text.trim().split(/\s+/);
+      words.forEach((word, index) => {
+        const span = document.createElement("span");
+        span.className = "word";
+        span.textContent = word;
+        span.style.animationDelay = (reducedMotion ? 0 : index * 480) + "ms";
+        target.append(span);
+      });
+    }
+    function renderPage() {
+      $("bar").style.width = ((pageIndex + 1) / 12 * 100) + "%";
+      $("heading").textContent = pages[pageIndex].title;
+      $("sub").textContent = pages[pageIndex].sub;
+      $("sub").hidden = false;
+      $("message").hidden = false;
+      $("giftWrap").style.display = "none";
+      $("letterControls").hidden = true;
+      $("pageControls").hidden = false;
+      $("back").disabled = pageIndex === 0;
+      $("next").textContent = pageIndex === 11 ? "Open the gift →" : "Next →";
+      revealPageText(pages[pageIndex].text, $("message"));
+    }
+    function buildLetter() {
+      $("letter").replaceChildren();
+      letterWords = [];
+      for (const paragraphText of fullLetter.split("\n\n")) {
+        const paragraph = document.createElement("span");
+        paragraph.className = "paragraph";
+        for (const piece of paragraphText.split(/(\s+)/)) {
+          if (!piece) continue;
+          if (/^\s+$/.test(piece)) { paragraph.append(document.createTextNode(piece)); continue; }
+          const word = document.createElement("span");
+          word.className = "word";
+          word.textContent = piece;
+          paragraph.append(word);
+          letterWords.push(word);
+        }
+        $("letter").append(paragraph);
+      }
+    }
+    function stopLetterTimer() {
+      if (letterTimer !== null) window.clearInterval(letterTimer);
+      letterTimer = null;
+    }
+    function revealNextWord() {
+      if (wordIndex >= letterWords.length) {
+        stopLetterTimer();
+        letterFinished = true;
+        $("pause").disabled = true;
+        $("pause").textContent = "Finished";
+        return;
+      }
+      const currentWord = letterWords[wordIndex];
+      currentWord.classList.add("visible");
+      wordIndex += 1;
+      currentWord.scrollIntoView({block:"nearest",inline:"nearest",behavior:reducedMotion?"auto":"smooth"});
+    }
+    function startLetter() {
+      stopLetterTimer();
+      buildLetter();
+      wordIndex = 0;
+      letterPaused = false;
+      letterFinished = false;
+      $("pause").disabled = false;
+      $("pause").textContent = "Pause";
+      $("skip").disabled = false;
+      $("letter").classList.add("show");
+      $("letter").scrollTop = 0;
+      if (reducedMotion) {
+        letterWords.forEach(word => word.classList.add("visible"));
+        wordIndex = letterWords.length;
+        letterFinished = true;
+        $("pause").disabled = true;
+        $("pause").textContent = "Finished";
+        return;
+      }
+      letterTimer = window.setInterval(() => {
+        if (!letterPaused) revealNextWord();
+      }, 320);
+    }
+    function openGift() {
+      if ($("gift").classList.contains("open")) return;
+      $("gift").classList.add("open");
+      $("gift").setAttribute("aria-label","Birthday gift opened");
+      $("giftHint").textContent = "একটু অপেক্ষা কর… চিঠিটা আসছে 💚";
+      window.setTimeout(() => {
+        $("birthdayScreen").hidden = true;
+        $("letterScreen").hidden = false;
+        startLetter();
+        $("giftHint").textContent = "তোর জন্য লেখা কিছু কথা 💚";
+      }, reducedMotion ? 0 : 650);
+    }
+    function showFullLetter() {
+      stopLetterTimer();
+      letterWords.forEach(word => word.classList.add("visible"));
+      wordIndex = letterWords.length;
+      letterFinished = true;
+      $("pause").disabled = true;
+      $("pause").textContent = "Finished";
+    }
+    function returnToPageEight() {
+      stopLetterTimer();
+      pageIndex = 11;
+      $("gift").classList.remove("open");
+      $("gift").setAttribute("aria-label","Open birthday gift");
+      $("letter").classList.remove("show");
+      $("letter").replaceChildren();
+      $("letterScreen").hidden = true;
+      $("birthdayScreen").hidden = false;
+      $("giftHint").textContent = "ট্যাপ কর, ভিতরে তোর জন্য কিছু আছে 🎁";
+      $("giftWrap").style.display = "none";
+      renderPage();
+    }
+    $("next").addEventListener("click", () => {
+      if (pageIndex < 11) {
+        pageIndex += 1;
+        renderPage();
+        return;
+      }
+      $("message").hidden = true;
+      $("sub").hidden = true;
+      $("pageControls").hidden = true;
+      $("giftWrap").style.display = "flex";
+      $("gift").focus();
+    });
+    $("back").addEventListener("click", () => {
+      if (pageIndex > 0) { pageIndex -= 1; renderPage(); }
+    });
+    $("gift").addEventListener("click", openGift);
+    $("gift").addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openGift(); }
+    });
+    $("pause").addEventListener("click", () => {
+      if (letterFinished) return;
+      letterPaused = !letterPaused;
+      $("pause").textContent = letterPaused ? "Resume" : "Pause";
+    });
+    $("skip").addEventListener("click", showFullLetter);
+    $("replay").addEventListener("click", () => {
+      if (!$("gift").classList.contains("open")) openGift();
+      else startLetter();
+    });
+    $("return").addEventListener("click", returnToPageEight);
+    for (let i = 0; i < 30; i += 1) {
+      const spark = document.createElement("i");
+      spark.className = "spark";
+      spark.style.left = (Math.random() * 100) + "%";
+      spark.style.animationDuration = (8 + Math.random() * 12) + "s";
+      spark.style.animationDelay = (-Math.random() * 18) + "s";
+      $("particles").append(spark);
+    }
+    renderPage();
+  </script>
+</body>
+</html>
