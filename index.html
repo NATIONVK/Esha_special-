@@ -112,7 +112,7 @@ Stay Crazy, Stay Blessed, and Keep Shining!`;
 
     function revealPageText(text, target) {
       target.replaceChildren();
-      const words = text.trim().split(/\\s+/);
+      const words = text.trim().split(/\s+/);
       words.forEach((word, index) => {
         const span = document.createElement("span");
         span.className = "word";
