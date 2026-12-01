@@ -46,7 +46,7 @@
     .bow:after{content:"";position:absolute;width:40px;height:28px;border:8px solid #c9ff70;border-radius:50% 50% 50% 10%;left:10px;top:-7px;transform:rotate(55deg)}
     .gift.open .gift-lid{transform:translate(-27px,-67px) rotate(-29deg)}
     .gift-hint,.small-note{font-size:13px;color:#a7bda9}
-    .letter{display:none;text-align:left;width:min(700px,100%);max-height:56svh;overflow:auto;padding:22px;border:1px solid #9dff0080;border-radius:15px;background:linear-gradient(145deg,#f3ffe7,#dfffc9);color:#173018;box-shadow:0 0 35px #9dff0030;line-height:1.9;font-size:16px;overflow-wrap:anywhere;overscroll-behavior:contain}
+    .letter{display:none;text-align:left;width:min(700px,100%);max-height:56svh;overflow:auto;padding:22px;border:1px solid #a6ff00a6;border-radius:15px;background:linear-gradient(145deg,#0c1d12f2,#040c08f5);color:var(--green);box-shadow:0 0 35px #9dff0040,inset 0 0 24px #9dff0010;line-height:1.9;font-size:16px;overflow-wrap:anywhere;overscroll-behavior:contain;text-shadow:0 0 8px #9dff0038}
     .letter.show{display:block;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
     @keyframes rise{from{opacity:0;transform:translateY(55px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
     .letter .paragraph{display:block;margin:0 0 12px}
@@ -59,7 +59,7 @@
 <body>
   <div id="particles" aria-hidden="true"></div>
   <main>
-    <section class="screen" aria-label="Birthday surprise">
+    <section class="screen" id="birthdayScreen" aria-label="Birthday surprise">
       <h1 id="heading">HEY, PAGLI! 💚</h1>
       <div class="message" id="message" aria-live="polite"></div>
       <div class="sub" id="sub">একটা ছোট্ট birthday surprise loading...</div>
@@ -68,12 +68,15 @@
           <div class="bow"></div><div class="gift-lid"></div><div class="gift-box"></div>
         </div>
         <div class="gift-hint" id="giftHint">ট্যাপ কর, ভিতরে তোর জন্য কিছু আছে 🎁</div>
-        <div class="letter" id="letter" aria-label="Birthday letter"></div>
       </div>
       <div class="progress" aria-label="Page progress"><div class="bar" id="bar"></div></div>
       <div class="controls" id="pageControls"><button id="back" disabled>← Back</button><button class="primary" id="next">Next →</button></div>
-      <div class="controls" id="letterControls" hidden>
-        <button id="pause" disabled>Pause</button><button id="skip">Show full letter</button><button id="replay">Replay</button><button id="return">Back to page 8</button>
+    </section>
+    <section class="screen" id="letterScreen" aria-label="Birthday letter screen" hidden>
+      <h1>একটু সময় নিয়ে পড়িস 💚</h1>
+      <div class="letter" id="letter" aria-label="Birthday letter"></div>
+      <div class="controls" id="letterControls">
+        <button id="pause" disabled>Pause</button><button id="skip">Show full letter</button><button id="replay">Replay</button><button id="return">Back to gift</button>
       </div>
     </section>
   </main>
@@ -211,8 +214,8 @@ Best wishes always!`;
       $("gift").setAttribute("aria-label","Birthday gift opened");
       $("giftHint").textContent = "একটু অপেক্ষা কর… চিঠিটা আসছে 💚";
       window.setTimeout(() => {
-        $("letter").classList.add("show");
-        $("letterControls").hidden = false;
+        $("birthdayScreen").hidden = true;
+        $("letterScreen").hidden = false;
         startLetter();
         $("giftHint").textContent = "তোর জন্য লেখা কিছু কথা 💚";
       }, reducedMotion ? 0 : 650);
@@ -232,6 +235,8 @@ Best wishes always!`;
       $("gift").setAttribute("aria-label","Open birthday gift");
       $("letter").classList.remove("show");
       $("letter").replaceChildren();
+      $("letterScreen").hidden = true;
+      $("birthdayScreen").hidden = false;
       $("giftHint").textContent = "ট্যাপ কর, ভিতরে তোর জন্য কিছু আছে 🎁";
       $("giftWrap").style.display = "none";
       renderPage();
