@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050907">
+<title>Happy Birthday, Pagli! 💚</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@500;700;800&display=swap');
+:root{--green:#9dff00;--mint:#00ffc3;--bg:#050907;--panel:rgba(10,24,16,.88);--muted:#a7b9aa}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#efffee;font-family:'Hind Siliguri',sans-serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 20%,#102819 0%,#050907 55%,#020403 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(157,255,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(157,255,0,.045) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+#particles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:float linear infinite;opacity:.65}
+@keyframes float{from{transform:translateY(105vh) scale(.5)}to{transform:translateY(-10vh) scale(1.5)}}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,5vw,56px);border-bottom:1px solid #8dff0028}
+.brand{font:700 12px Orbitron,sans-serif;letter-spacing:2px;color:var(--green)}.counter{font:500 11px Orbitron;color:#b9d7b8}
+main{position:relative;z-index:1;min-height:calc(100svh - 72px);display:grid;place-items:center;padding:30px 16px 48px}
+.screen{width:min(720px,100%);min-height:430px;border:1px solid #9dff0040;border-radius:26px;background:linear-gradient(145deg,rgba(12,29,18,.94),rgba(4,12,8,.94));box-shadow:0 0 60px #56ff0012,inset 0 0 35px #9dff0008;padding:clamp(24px,6vw,58px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.screen:before{content:"";position:absolute;inset:8px;border:1px solid #9dff001c;border-radius:19px;pointer-events:none}
+.kicker{font:500 10px Orbitron,sans-serif;letter-spacing:3px;color:var(--mint);margin-bottom:24px}
+h1{font:800 clamp(26px,6vw,48px) Orbitron,'Hind Siliguri',sans-serif;line-height:1.35;color:var(--green);text-shadow:0 0 20px #9dff0060;margin:0 0 20px}
+.message{font-size:clamp(22px,4.6vw,34px);line-height:1.65;font-weight:600;max-width:590px;min-height:125px;display:flex;align-items:center;justify-content:center;text-shadow:0 0 16px #aaff0020}
+.message .word{display:inline-block;opacity:0;transform:translateY(10px);animation:wordIn .32s ease forwards}
+@keyframes wordIn{to{opacity:1;transform:translateY(0)}}
+.sub{color:var(--muted);font-size:14px;margin-top:18px}
+.controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;position:relative;z-index:2}
+button{border:1px solid #9dff0070;background:#9dff0015;color:var(--green);padding:12px 22px;border-radius:999px;font:600 14px 'Hind Siliguri';cursor:pointer;transition:.2s}
+button:hover{background:#9dff0030;box-shadow:0 0 22px #9dff0030;transform:translateY(-2px)}
+button.primary{background:var(--green);color:#071006;border-color:var(--green);font-weight:700}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.progress{width:min(260px,80%);height:3px;background:#ffffff18;border-radius:9px;margin-top:28px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--mint));transition:width .5s}
+.gift-wrap{display:none;flex-direction:column;align-items:center;gap:18px;margin-top:18px}
+.gift{width:150px;height:130px;position:relative;cursor:pointer;filter:drop-shadow(0 0 18px #9dff0050);transition:transform .3s}
+.gift:hover{transform:scale(1.06)}
+.gift-box{position:absolute;bottom:0;left:10px;width:130px;height:88px;border-radius:7px;background:linear-gradient(120deg,#62b900,#9dff00);border:2px solid #d2ff82}
+.gift-box:before{content:"";position:absolute;left:55px;top:0;width:18px;height:100%;background:#071a0c}
+.gift-lid{position:absolute;top:28px;left:3px;width:144px;height:24px;border-radius:6px;background:#baff47;border:2px solid #e1ff9c;z-index:2;transform-origin:12px 22px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.gift-lid:before{content:"";position:absolute;left:62px;top:0;width:18px;height:100%;background:#071a0c}
+.bow{position:absolute;top:2px;left:55px;width:40px;height:28px;border:8px solid #c9ff70;border-radius:50% 50% 10% 50%;transform:rotate(-25deg);z-index:3}
+.bow:after{content:"";position:absolute;width:40px;height:28px;border:8px solid #c9ff70;border-radius:50% 50% 50% 10%;left:10px;top:-7px;transform:rotate(55deg)}
+.gift.open .gift-lid{transform:translate(-28px,-65px) rotate(-28deg)}
+.gift.open{transform:translateY(4px)}
+.letter{display:none;text-align:left;width:min(580px,100%);max-height:48vh;overflow:auto;padding:22px 22px 26px;border:1px solid #9dff0060;border-radius:15px;background:linear-gradient(145deg,#f3ffe7,#dfffc9);color:#173018;box-shadow:0 0 40px #9dff0030;line-height:1.9;font-size:16px;white-space:pre-wrap}
+.letter.show{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(80px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+.letter .w{opacity:0;transition:opacity .16s}.letter .w.visible{opacity:1}
+.letter .paragraph{display:block;margin-bottom:12px}
+.small-note{font-size:12px;color:#91a993}
+@media(max-width:520px){.screen{min-height:470px;padding:28px 22px}.message{min-height:145px}.letter{font-size:15px;padding:17px}}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<header><div class="brand">NATIONVK // BIRTHDAY.EXE</div><div class="counter" id="counter">01 / 08</div></header>
+<main><section class="screen" id="screen">
+<div class="kicker" id="kicker">A STATISTICALLY UNPREDICTABLE FRIENDSHIP</div>
+<h1 id="heading">HEY, PAGLI! 💚</h1>
+<div class="message" id="message"></div>
+<div class="sub" id="sub">একটা ছোট্ট birthday surprise loading...</div>
+<div class="gift-wrap" id="giftWrap">
+<div class="gift" id="gift" role="button" tabindex="0" aria-label="Open birthday gift"><div class="bow"></div><div class="gift-lid"></div><div class="gift-box"></div></div>
+<div class="small-note" id="giftHint">ট্যাপ কর, ভিতরে তোর জন্য কিছু আছে 🎁</div>
+<div class="letter" id="letter"></div>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="controls" id="controls"><button id="back" disabled>← Back</button><button class="primary" id="next">Next →</button></div>
+<div class="controls" id="letterControls" style="display:none"><button id="pause">Pause</button><button id="skip">Show full letter</button><button id="replay">Replay</button></div>
+</section></main>
+<script>
+const pages=[
+{title:"HEY, PAGLI! 💚",text:"তুইও হাফ মেন্টাল, আমিও হাফ মেন্টাল! 🤝",sub:"দুইটা অর্ধেক একসাথে হলে কী হয়, আন্দাজ কর তো?"},
+{title:"A LITTLE MATH…",text:"দুইজন মিলে কী জানিস তো?",sub:"হিসাবটা খুবই simple…"},
+{title:"THE RESULT IS…",text:"FULL-MENTAL! 😹",sub:"এটাই আমাদের friendship-এর final calculation!"},
+{title:"OBJECTION! 😑",text:"😑 Mental না রে পাগল! দুজনের ৫০% করে ১০০% নরমাল! 🔨",sub:"নিজেদের পক্ষে নিজেরাই statistical proof দিয়ে দিলাম।"},
+{title:"NO LOGIC FOUND",text:"আমাদের বন্ধুত্বের কোনো Logic নাই, শুধু Unlimited Paglami! 😂",sub:"এখানে কোনো formula কাজ করে না।"},
+{title:"STATISTICS SPECIAL",text:"Statistics Department-এর সবচেয়ে Unpredictable Combination! 📊",sub:"Probability দিয়ে আমাদের predict করা অসম্ভব।"},
+{title:"FRIENDSHIP WARNING",text:"তোর সাথে কথা বললে মাঝে মাঝে মনে হয়, মানুষের Brain-এরও Maintenance প্রয়োজন! 😭",sub:"তবুও এই chaos-টা বেশ ভালোই লাগে!"},
+{title:"LIMITED EDITION",text:"তুই একটা Limited Edition, যার কোনো Duplicate Market-এ পাওয়া যায় না! 😌",sub:"এবার শেষ পেজে তোর জন্য একটা ছোট্ট surprise…"}
+];
+const fullLetter=`তবে মজার আড়ালে একটা কথা বলি—তোর হাসিখুশি স্বভাব, সুন্দর মন আর নিজের মতো করে বাঁচার ক্ষমতাটা সত্যিই প্রশংসার যোগ্য। তুই এমন একজন মানুষ, যে সাধারণ মুহূর্তকেও অসাধারণ করে তুলতে পারে।
+
+জীবনে অনেক বড় হ, নিজের স্বপ্নগুলো পূরণ কর, নিজের যোগ্যতায় অনেক দূর এগিয়ে যা। তোর মুখের হাসিটা যেন কখনো হারিয়ে না যায়। সবসময় এমন প্রাণবন্ত, আত্মবিশ্বাসী আর সুন্দর মনের মানুষ হয়ে থাকিস।
+
+আর হ্যাঁ, তোর সব পাগলামি সহ্য করার জন্য আজীবন Warranty রইলো! তবে Warranty-র মধ্যে আমার পাগলামিও অন্তর্ভুক্ত! 😹
+
+Happy Birthday, Pagli! 💚
+Stay Crazy, Stay Blessed, and Keep Shining!`;
+let page=0,typingTimer=null,letterTimer=null,letterPaused=false,letterWords=[],letterIndex=0;
+const $=id=>document.getElementById(id);
+function revealText(text,el){el.innerHTML='';const words=text.split(/(\s+)/);let delay=0;words.forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){el.append(document.createTextNode(part));return}const span=document.createElement('span');span.className='word';span.textContent=part;span.style.animationDelay=delay+'ms';el.append(span);delay+=125})}
+function render(){clearTimeout(typingTimer);$('counter').textContent=String(page+1).padStart(2,'0')+' / 08';$('bar').style.width=((page+1)/8*100)+'%';$('heading').textContent=pages[page].title;$('kicker').textContent=page===7?'ONE LAST SURPRISE':'A STATISTICALLY UNPREDICTABLE FRIENDSHIP';$('sub').textContent=pages[page].sub;$('message').style.display='flex';$('giftWrap').style.display='none';$('letterControls').style.display='none';$('controls').style.display='flex';$('back').disabled=page===0;$('next').textContent=page===7?'Open the surprise →':'Next →';revealText(pages[page].text,$('message'))}
+function openGift(){if($('gift').classList.contains('open'))return;$('gift').classList.add('open');$('giftHint').textContent='একটু অপেক্ষা কর… চিঠিটা আসছে 💚';setTimeout(()=>{$('letter').classList.add('show');startLetter()},650)}
+function startLetter(){clearInterval(letterTimer);letterPaused=false;$('pause').textContent='Pause';$('letter').innerHTML='';letterWords=[];const paragraphs=fullLetter.split('\n\n');paragraphs.forEach((p,pi)=>{const block=document.createElement('span');block.className='paragraph';p.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){block.append(document.createTextNode(t));return}const w=document.createElement('span');w.className='w';w.textContent=t;block.append(w);letterWords.push(w)});$('letter').append(block)});letterIndex=0;letterTimer=setInterval(()=>{if(letterPaused)return;if(letterIndex>=letterWords.length){clearInterval(letterTimer);return}letterWords[letterIndex++].classList.add('visible')},155)}
+function showFull(){clearInterval(letterTimer);letterPaused=true;letterWords.forEach(w=>w.classList.add('visible'));letterIndex=letterWords.length;$('pause').textContent='Resume'}
+$('next').addEventListener('click',()=>{if(page<7){page++;render()}else{$('message').style.display='none';$('sub').style.display='none';$('controls').style.display='none';$('giftWrap').style.display='flex';$('letterControls').style.display='flex';$('bar').style.width='100%'}});
+$('back').addEventListener('click',()=>{if(page>0){page--;render()}});
+$('gift').addEventListener('click',openGift);$('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+$('pause').addEventListener('click',()=>{letterPaused=!letterPaused;$('pause').textContent=letterPaused?'Resume':'Pause'});
+$('skip').addEventListener('click',showFull);$('replay').addEventListener('click',()=>{if(!$('gift').classList.contains('open'))openGift();else startLetter()});
+for(let i=0;i<34;i++){const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'%';s.style.animationDuration=(7+Math.random()*13)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.opacity=.2+Math.random()*.7;$('particles').append(s)}
+render();
+</script>
+</body>
+</html>
