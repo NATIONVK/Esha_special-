@@ -1,6 +1,6 @@
 # Esha Birthday Surprise 💚
 
-A mobile-friendly, eight-page birthday website with a neon-green cyber theme, animated text, page navigation, and an interactive gift-box letter.
+A mobile-friendly, 12-page birthday website with a dark neon-green theme, readable Bangla word-by-word reveals, and an interactive gift-box letter.
 
 ## Website
 
@@ -10,12 +10,13 @@ A mobile-friendly, eight-page birthday website with a neon-green cyber theme, an
 
 ## Features
 
-- Eight sequential birthday pages with animated text reveal.
-- Back and Next navigation with a progress indicator.
-- Neon green and black cyber-inspired styling.
-- Interactive gift box with an opening animation.
-- Birthday letter revealed word by word.
+- 12 larger, sequential birthday pages.
+- Bangla text appears word by word at a slower, reading-friendly pace.
+- A dedicated **Happy Birthday** wish page in the middle.
+- A separate final page with an interactive gift box.
+- Opening the gift reveals a personal birthday letter word by word at a comfortable pace.
 - Pause, resume, show-full-letter, replay, and return controls.
+- Back and Next navigation with a progress indicator.
 - Responsive layout for phones and desktops.
 - Reduced-motion support for accessibility.
 - No build tools or installation required.
